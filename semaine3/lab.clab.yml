@@ -1,0 +1,28 @@
+name: semaine3
+topology:
+  defaults:
+    kind: linux
+    image: quay.io/frrouting/frr:10.2.1
+  nodes:
+    pe1:
+      binds: [daemons:/etc/frr/daemons, pe1.conf:/etc/frr/frr.conf]
+      exec:
+        - ip addr add 10.255.0.1/32 dev lo
+        - ip addr add 10.0.1.1/30 dev eth1
+        - sysctl -w net.mpls.platform_labels=100000 net.mpls.conf.eth1.input=1
+    p1:
+      binds: [daemons:/etc/frr/daemons, p1.conf:/etc/frr/frr.conf]
+      exec:
+        - ip addr add 10.255.0.3/32 dev lo
+        - ip addr add 10.0.1.2/30 dev eth1
+        - ip addr add 10.0.3.2/30 dev eth2
+        - sysctl -w net.mpls.platform_labels=100000 net.mpls.conf.eth1.input=1 net.mpls.conf.eth2.input=1
+    pe2:
+      binds: [daemons:/etc/frr/daemons, pe2.conf:/etc/frr/frr.conf]
+      exec:
+        - ip addr add 10.255.0.2/32 dev lo
+        - ip addr add 10.0.3.1/30 dev eth1
+        - sysctl -w net.mpls.platform_labels=100000 net.mpls.conf.eth1.input=1
+  links:
+    - endpoints: ["pe1:eth1", "p1:eth1"]
+    - endpoints: ["pe2:eth1", "p1:eth2"]
