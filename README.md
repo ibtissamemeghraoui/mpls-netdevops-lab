@@ -4,6 +4,7 @@
 - [x] Liaison entre deux routeurs
 - [x] OSPF
 - [x] MPLS et LDP
-- [ ] VRF, MP-BGP, eBGP
+- [x] VRF et MP-BGP
+- [ ] eBGP entre CE et PE
 - [ ] BFD
 - [ ] Nornir, Jinja2, pytest, Jenkins
