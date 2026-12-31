@@ -1,0 +1,3 @@
+data:
+  asn: 65000
+  clients: {A: 10, B: 20}

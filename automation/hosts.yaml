@@ -1,0 +1,6 @@
+pe1:
+  data: {router_id: 10.255.0.1, interfaces: [eth1], bgp_peer: 10.255.0.2}
+p1:
+  data: {router_id: 10.255.0.3, interfaces: [eth1, eth2]}
+pe2:
+  data: {router_id: 10.255.0.2, interfaces: [eth1], bgp_peer: 10.255.0.1}

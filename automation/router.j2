@@ -1,0 +1,39 @@
+conf t
+router ospf
+ ospf router-id {{ host['router_id'] }}
+ network 10.0.0.0/8 area 0
+exit
+mpls ldp
+ router-id {{ host['router_id'] }}
+ address-family ipv4
+  discovery transport-address {{ host['router_id'] }}
+{% for i in host['interfaces'] %}
+  interface {{ i }}
+  exit
+{% endfor %}
+ exit-address-family
+exit
+{% if host.get('bgp_peer') %}
+router bgp {{ host['asn'] }}
+ bgp router-id {{ host['router_id'] }}
+ no bgp default ipv4-unicast
+ neighbor {{ host['bgp_peer'] }} remote-as {{ host['asn'] }}
+ neighbor {{ host['bgp_peer'] }} update-source lo
+ address-family ipv4 vpn
+  neighbor {{ host['bgp_peer'] }} activate
+ exit-address-family
+exit
+{% for name, num in host['clients'].items() %}
+router bgp {{ host['asn'] }} vrf vrf{{ name }}
+ address-family ipv4 unicast
+  redistribute connected
+  label vpn export auto
+  rd vpn export {{ host['asn'] }}:{{ num }}
+  rt vpn both {{ host['asn'] }}:{{ num }}
+  export vpn
+  import vpn
+ exit-address-family
+exit
+{% endfor %}
+{% endif %}
+end

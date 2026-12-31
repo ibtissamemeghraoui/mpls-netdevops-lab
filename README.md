@@ -7,4 +7,6 @@
 - [x] VRF et MP-BGP
 - [ ] eBGP entre CE et PE
 - [ ] BFD
-- [ ] Nornir, Jinja2, pytest, Jenkins
+- [x] Nornir et Jinja2
+- [ ] pytest
+- [ ] Jenkins
