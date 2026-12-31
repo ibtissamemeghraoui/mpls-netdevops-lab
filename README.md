@@ -8,5 +8,5 @@
 - [ ] eBGP entre CE et PE
 - [ ] BFD
 - [x] Nornir et Jinja2
-- [ ] pytest
+- [x] pytest
 - [ ] Jenkins
