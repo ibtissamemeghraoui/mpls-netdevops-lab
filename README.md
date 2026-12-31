@@ -2,7 +2,7 @@
 
 ## Avancement
 - [x] Liaison entre deux routeurs
-- [ ] OSPF
+- [x] OSPF
 - [ ] MPLS et LDP
 - [ ] VRF, MP-BGP, eBGP
 - [ ] BFD
