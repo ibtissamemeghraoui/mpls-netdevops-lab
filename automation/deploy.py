@@ -25,5 +25,7 @@ nr = InitNornir(
                            "defaults_file": "defaults.yaml"}},
     logging={"enabled": False})
 
-for name, res in nr.run(task=deploy).items():
+results = nr.run(task=deploy)
+for name, res in results.items():
     print(name, "->", res[0].result)
+raise SystemExit(results.failed)
