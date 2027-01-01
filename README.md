@@ -9,4 +9,4 @@
 - [ ] BFD
 - [x] Nornir et Jinja2
 - [x] pytest
-- [ ] Jenkins
+- [x] Jenkins
